@@ -1,0 +1,11 @@
+product: wasm-js/app
+
+apply:
+  - //deps.module-template.yaml
+
+settings:
+  compose: enabled
+
+dependencies:
+  - //app
+  - $compose.ui

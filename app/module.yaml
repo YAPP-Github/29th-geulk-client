@@ -1,0 +1,15 @@
+product:
+  type: kmp/lib
+  platforms: [ android, iosArm64, iosSimulatorArm64, wasmJs ]
+
+apply:
+  - //deps.module-template.yaml
+
+settings:
+  compose:
+    enabled: true
+
+dependencies:
+  - //datasource
+  - //uikit
+  - $libs.coil.ktor

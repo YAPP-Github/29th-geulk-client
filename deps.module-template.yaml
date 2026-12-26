@@ -1,0 +1,56 @@
+# TODO uses $libs.versions.~~
+#  https://slack-chats.kotlinlang.org/t/34319522/in-our-module-yaml-files-is-there-a-way-to-access-versions-f
+
+# TODO KTC-6040 Allow defining aliases at project and at template level too.
+#  aliases:
+#   - jvmPlatform: [ jvm, android ]
+
+settings:
+  kotlin:
+    version: 2.5.20-Beta1
+    allWarningsAsErrors: true
+    explicitApi: strict
+    freeCompilerArgs:
+      - -Xcollection-literals
+      - -Xfull-value-classes
+      - -Xexplicit-context-arguments
+      - -Xcompanion-blocks-and-extensions
+      - -Xcontext-sensitive-resolution
+      - -Xstrict-equality-for-structural-classes
+      - -Xname-based-destructuring=complete
+      - -Xreturn-value-checker=full
+      - -Wextra
+      - -Xwarning-level=NOTHING_TO_INLINE:disabled
+      - -Xrender-internal-diagnostic-names
+    optIns:
+      - kotlin.ExperimentalStdlibApi
+      - kotlin.contracts.ExperimentalContracts
+      - kotlinx.coroutines.ExperimentalCoroutinesApi
+    serialization:
+      version: 1.13.0
+  compose:
+    version: 1.13.0
+  jvm:
+    jdk:
+      version: 25
+      selectionMode: alwaysProvision
+
+settings@android:
+  android:
+    targetSdk: 37
+    minSdk: 37
+  junit: junit-5
+
+settings@jvm:
+  junit: junit-5
+
+dependencies@android:
+  - $libs.kotlinx.coroutines.android
+
+# junit-5 의존성은 자동으로 추가되지만, 직접 명시를 선호함
+
+test-dependencies@android:
+  - $kotlin.test.junit5
+
+test-dependencies@jvm:
+  - $kotlin.test.junit5

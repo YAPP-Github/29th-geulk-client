@@ -1,0 +1,17 @@
+product: android/app
+
+apply:
+  - //deps.module-template.yaml
+
+settings:
+  compose:
+    enabled: true
+  android:
+    versionCode: 1
+    versionName: "1.0.0-dev01"
+    applicationId: team.nodelayjiyeon.geulk
+
+dependencies:
+  - //app
+  - $libs.androidx.activity
+  - $libs.androidx.activity.compose

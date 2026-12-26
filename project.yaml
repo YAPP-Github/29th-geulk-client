@@ -1,0 +1,7 @@
+modules:
+  - androidApp
+  - app
+  - datasource
+  - iosApp
+  - uikit
+  - webApp

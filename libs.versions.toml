@@ -1,0 +1,35 @@
+[versions]
+android-sdk = 37
+
+# TODO 1.14.x requires Android Gradle plugin 9.4.0 or higher.
+#  This build currently uses Android Gradle plugin 9.3.1.
+androidx-activity = "1.13.1"
+
+kotlinx-coroutines = "1.12.0-rc01"
+
+ktor = "3.6.3"
+coil = "3.7.0"
+
+[libraries]
+androidx-activity = { module = "androidx.activity:activity-ktx", version.ref = "androidx-activity" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-collection = "androidx.collection:collection:1.7.0"
+
+kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-io = "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3"
+kotlinx-immutableCollections = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2"
+
+compose-runtimeAnnotation = "androidx.compose.runtime:runtime-annotation:1.13.1"
+
+ktor-client-defaultEngines = { module = "io.ktor:ktor-client-engine-defaults", version.ref = "ktor" }
+ktor-client-logger = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
+
+# TODO 아마도 debugImplementation 미지원? 방법 조사해야 함.
+#  leakcanary = "com.squareup.leakcanary:leakcanary-android:3.0-alpha-9"
+
+test-kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+test-ktor-mockEngine = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }

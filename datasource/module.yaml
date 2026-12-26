@@ -1,0 +1,24 @@
+product:
+  type: kmp/lib
+  platforms: [ android, iosArm64, iosSimulatorArm64, wasmJs ]
+
+apply:
+  - //deps.module-template.yaml
+
+settings:
+  kotlin:
+    serialization:
+      enabled: true
+
+dependencies:
+  - $kotlin.serialization.json-io
+  - $libs.ktor.client.defaultEngines
+  - $libs.ktor.client.logger
+  - $libs.compose.runtimeAnnotation
+  - $libs.kotlinx.coroutines: exported
+  - $libs.kotlinx.io: exported
+  - $libs.kotlinx.immutableCollections: exported
+
+test-dependencies:
+  - $libs.test.kotlinx.coroutines
+  - $libs.test.ktor.mockEngine
